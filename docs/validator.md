@@ -189,7 +189,7 @@ On mainnet, local `validator_results` JSON is deleted after a successful upload 
    6. `screen_replay` (device named + ≥2 visual cues; FLUX synthetic; PL v3)
 4. Attach a **drand target round** / reveal timestamp (~T+40 minutes)
 5. Fetch a reference WAV and attach five voice variations (`neutral`, `surprised`, `excited`, `angry`, `whisper`). Each clip gets a random background-noise level (`none`, `light`, or `high`). Every clip speaks the same challenge text, with that miner’s hotkey bookends.
-6. Wrap into an `IdentitySynapse` with an `ImageRequest` and a `VoiceRequest`. The results payload cycle id is `Phase5-C2-Sandbox`.
+6. Wrap into an `IdentitySynapse` with an `ImageRequest` and a `VoiceRequest`. The results payload cycle id is `Phase5-C2-Execution`.
 
 Synthetic face slots expect professional passport-style portraits (3:4, head-and-shoulders; recommended ~1015×1350). The `screen_replay` slot uses its own device/cue instructions instead. Fixed IOTD seeds and real physical screen-replay are paused. Voice prompts live in `MIID/validator/voice_variations.py`.
 

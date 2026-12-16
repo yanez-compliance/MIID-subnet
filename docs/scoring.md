@@ -6,13 +6,13 @@ Face variations are aimed at deepfake detection. Screen replay is aimed at passi
 
 The live validator grade is `POST /grade_v3`. What you send and what comes back is the same shape as `/grade_v2`: one random face slot, then a validation score and an identity score. The score and the comment inside that result are the new rubric on this page. Screen replay is stored with the round and is not part of that live sample.
 
-**This section is Sandbox** (Nov 19, 2026 onward; Phase 5 started Sep 24, 2026). Sandbox does **not** collect UAV. Rewards are **KAV only**. Reviewers can still finish UAV from the previous cycle. The mix below is how UAV is scored once it is collected.
+**This section is Execution** (Dec 16, 2026 – Jan 18, 2027). Finalized UAV from the previous cycle is distributed. UAV prediction for this cycle accumulates. Live KAV continues. Weight split: ~50% data-gen miners / ~50% dual-incentive (UID 14) / 0% burn (~5% KAV / ~45% UAV of total).
 
 ---
 
-## Current cycle: Phase 5, Cycle 2 — Sandbox
+## Current cycle: Phase 5, Cycle 2 — Execution
 
-Live **KAV** grades one sampled face image each round. Voice and screen replay are stored with the round. They are not part of the Sandbox reward.
+Live **KAV** grades one sampled face image each round. Voice and screen replay are collected for UAV. Reward allocation uses validated reputation alongside the ongoing online flow (~5% KAV / ~45% UAV of total).
 
 ---
 
@@ -134,14 +134,16 @@ When UAV grading is enabled, the validator combines `kav_weight × Q` with `uav_
 
 ## Sandbox and Execution
 
-### Sandbox (this section)
+### Sandbox
 
-- Miners try to break deepfake detection and passive liveness, and try the five voice styles and noise levels.
-- Rewards are **KAV only**. UAV for this cycle is not collected, and prediction scores do not increase.
-- Reviewers use this time to finish grades from the previous cycle.
+- Ran Nov 19 – Dec 16, 2026.
+- Miners tried to break deepfake detection and passive liveness, and tried the five voice styles and noise levels.
+- Rewards were **KAV only**. UAV for that window was not collected, and prediction scores did not increase.
+- Reviewers used that time to finish grades from the previous cycle.
 
-### Execution
+### Execution (this section)
 
+- Dec 16, 2026 – Jan 18, 2027.
 - Finalized UAV from the previous cycle is distributed.
 - UAV prediction for the current cycle accumulates.
 - Live KAV continues.
@@ -154,18 +156,21 @@ When UAV grading is enabled, the validator combines `kav_weight × Q` with `uav_
 Emissions (weights)
 ├── ~50% data-generation miners
 │     ├── 10% KAV  → ~5% of total  (live image grading each round)
-│     └── 90% UAV  → ~45% of total (post-validation reputation; not collected in Sandbox)
+│     └── 90% UAV  → ~45% of total (post-validation reputation)
 ├── ~50% dual-incentive / partner pool (UID 14)
 └── ~0% burn
 
-Sandbox (now)
-└── KAV only
-      └── one sampled face image via /grade_v3
-            same result shape as /grade_v2
-            score and comment use the new rubric
-            identity gate ≥ 0.6 among the top 50
+Execution (now)
+├── live KAV continues
+│     └── one sampled face image via /grade_v3
+│           same result shape as /grade_v2
+│           score and comment use the new rubric
+│           identity gate ≥ 0.6 among the top 50
+└── UAV reputation is allocated
+      ├── finalized UAV from the previous cycle is distributed
+      └── UAV prediction for this cycle accumulates
 
-UAV mix (scored once UAV is collected)
+UAV mix
 ├── 50% faces — five slots, each with its own delta
 │     ├── 10% background_in
 │     ├── 10% background_out
