@@ -280,7 +280,7 @@ def _filter_valid_commitment_submissions(
 #
 #     return {
 #         "requested": requested,
-#         "cycle": "Phase5-C2-Sandbox",
+#         "cycle": "Phase5-C2-Execution",
 #         "note": (
 #             "Real screen-replay is requested every round (physical capture, "
 #             "not a FLUX synthetic). Miners may upload as many non-duplicate "
@@ -949,7 +949,7 @@ async def forward(self):
     phase4_image_data: Optional[Dict] = None
     if PHASE4_ENABLED and image_request is not None and selected_variations:
         phase4_image_data = {
-            "cycle": "Phase5-C2-Sandbox",
+            "cycle": "Phase5-C2-Execution",
             "challenge_id": challenge_id,
             "base_image_filename": image_request.image_filename,
             # # --- PAUSED: IOTD seed metadata (restore later) ---
@@ -966,15 +966,15 @@ async def forward(self):
             "s3_submissions_by_miner": s3_submissions_by_miner_for_grading,
         }
 
-    # Voice clips are stored with the round. Sandbox does not score them.
-    # This section is KAV only: no UAV is collected.
+    # Voice clips are stored with the round for UAV post-grading.
+    # Live KAV stays on the sampled face image. Reputation is used in reward allocation.
     phase_voice_data: Optional[Dict] = None
     if voice_request is not None:
         phase_voice_data = {
-            "cycle": "Phase5-C2-Sandbox",
+            "cycle": "Phase5-C2-Execution",
             "note": (
-                "Phase 5 Cycle 2 Sandbox voice clone: NO UAV post-grading. Only KAV / live grading API call for voice. "
-                "No KAV / live grading API call for voice. Miners may return empty submissions."
+                "Phase 5 Cycle 2 Execution voice clone: collected for UAV post-grading. "
+                "Live grading stays on the sampled face image. Miners may return empty submissions."
             ),
             "enabled": True,
             "challenge_id": voice_request.challenge_id,
@@ -1117,7 +1117,7 @@ async def forward(self):
         "timestamp": timestamp,
         "phase4_image_data": {
             **(phase4_image_data or {}),
-            "note": "Phase 5 Cycle 2 Sandbox: 6 synthetic FLUX variations (incl. screen_replay); real IOTD path paused; reputation used in reward allocation",
+            "note": "Phase 5 Cycle 2 Execution: 6 synthetic FLUX variations (incl. screen_replay); real IOTD path paused; reputation used in reward allocation",
             "enabled": PHASE4_ENABLED and image_request is not None,
             "s3_bucket": "yanez-miid-sn54",
             # Fallbacks for when image_request was unavailable (phase4_image_data is None)
@@ -1320,7 +1320,7 @@ async def forward(self):
             )
 
             # ==========================================================================
-            # Cache rep_data from response for NEXT forward pass (Phase 5 Cycle 2 Sandbox)
+            # Cache rep_data from response for NEXT forward pass (Phase 5 Cycle 2 Execution)
             # ==========================================================================
             if uav_grading_enabled:
                 if upload_response and upload_response.get("rep_cache"):
