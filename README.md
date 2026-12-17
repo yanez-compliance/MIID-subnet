@@ -41,7 +41,8 @@ This network helps **governments, financial institutions, and researchers** impr
 Miners process image variation requests from validators and return **identity-preserving face image variations**.
 
 - Receive base face images and variation requirements from validators
-- Generate **6 synthetic** FLUX variations: **background_in**, **background_out**, three combined edits (lighting/expression/pose), and **screen_replay** (device named + ≥2 visual cues; aim to break Passive Liveness v3 via `/is_live`)
+- **Goal:** break two detectors. Face variations should break **deepfake detection**. Screen replay should break **passive liveness**. The preview calls are separate: Face grade (`/face_grade`) for a face, Screen replay grade (`/screen_replay_grade`) for a screen replay. Each call says whether that image broke the detector and what the grade is.
+- Generate **6 synthetic** FLUX variations: **background_in**, **background_out**, three combined edits (lighting/expression/pose), and **screen_replay** (device named + ≥2 visual cues)
 - Encrypt and upload results to S3; return signed submission references
 - **Image generation is the only scored task** — a GPU and the full image stack are required to earn rewards (remote KAV ignores screen_replay scores)
 
@@ -136,10 +137,11 @@ Yanez is not just another AI dataset—it's a **live, evolving system** that **c
 - Current live set: 6 synthetics (`background_in`/`out`, 3 combined edits, synthetic `screen_replay` with device + cues). Real IOTD / physical screen-replay paused.
 - Image generation remains the KAV-scored miner task and continues into Phase 5 (remote API ignores screen_replay scores).
 
-### Phase 5 Cycle 1: Voice Clone + Continued Face Variations (Oct 2026 onward) — **Current**
-- First official Phase 5 cycle 1 (replaces the former “Phase 4 Cycle 6” slot).
-- **Voice clone:** validators send a reference voice + target speech text; miners return a cloned WAV (UAV post-graded only; image path remains the live KAV reward).
-- Face image path: 6 synthetic FLUX variations including screen_replay (break PL v3 via `/is_live`).
+### Phase 5: Break Deepfake and Passive Liveness (Sep 24, 2026 – onward) — **Current**
+- Started September 24, 2026.
+- Goal: find vulnerabilities and break **deepfake detection** on face variations, and break **passive liveness** on screen replay. Face grade and Screen replay grade say whether the image broke and what the grade is.
+- Six synthetic face variations, plus five voice clips (neutral, surprised, excited, angry, whisper), each with a random background-noise level (`none`, `light`, or `high`).
+- This section is Execution (Dec 16, 2026 – Jan 18, 2027). Reward allocation uses validated reputation alongside live KAV. Weight split: ~50% data-gen miners / ~50% dual-incentive (UID 14) / 0% burn (~5% KAV / ~45% UAV of total).
 
 ### Phase 5–11 (2026–2027): Identity Realism & Simulation
 - Expand biometric attack families beyond face/voice (e.g., swap/recapture/morphing) (Q1 2026)
@@ -147,7 +149,7 @@ Yanez is not just another AI dataset—it's a **live, evolving system** that **c
 - Simulate digital presence and interactions (Q3 2026)
 - Introduce financial transaction modeling (Q4 2026)
 - Build 3D identity avatars (Q2 2027)
-- Expand conversational AI beyond Cycle 1 voice collection
+- Expand conversational AI beyond the current voice clips
 
 ### Final Phase: Unified Identity Representation
 - Train a comprehensive model for identity screening.

@@ -23,7 +23,7 @@ Yanez miners receive **face image variation requests** from validators:
 - Return signed submission references to the validator
 
 Real IOTD / physical screen-replay is paused for this cycle (protocol fields commented out).
-Validators also attach a **voice request** in the same round: a reference WAV, the challenge text, and **five** variation prompts. Each prompt is one of `neutral`, `surprised`, `excited`, `angry`, or `whisper`, plus a random background-noise level (`none`, `light`, or `high`). Implement `generate_voice_clone` in `MIID/miner/voice_generator.py` once per variation. Sandbox stores the clips. It does not score them. Rewards right now are KAV only.
+Validators also attach a **voice request** in the same round: a reference WAV, the challenge text, and **five** variation prompts. Each prompt is one of `neutral`, `surprised`, `excited`, `angry`, or `whisper`, plus a random background-noise level (`none`, `light`, or `high`). Implement `generate_voice_clone` in `MIID/miner/voice_generator.py` once per variation. Execution collects the clips for UAV. The five scores are averaged into one delta. Voice stays out of live KAV. Reward allocation uses validated reputation (~5% KAV / ~45% UAV of total).
 
 **Image generation is the KAV-scored task.** You need a GPU and the image-generation stack to earn live image rewards. Voice does not replace that path.
 
@@ -32,8 +32,9 @@ Validators also attach a **voice request** in the same round: a reference WAV, t
 | Date | Milestone |
 |------|-----------|
 | Oct 19 – Nov 19, 2026 | Phase 5 Cycle 1 Execution. Reward allocation uses validated reputation alongside the ongoing online flow. Weight split: ~50% data-gen miners / ~50% dual-incentive (UID 14) / 0% burn (~5% KAV / ~45% UAV of total). |
-| **Nov 19 – Dec 3, 2026** | **Phase 5 Cycle 2 Sandbox (current). Goal: break deepfake detection and passive liveness. Five voice variations, each with a random background-noise level. No UAV rewards. See [scoring](scoring.md).** |
-| Dec 3, 2026 – Jan 3, 2027 | Phase 5 Cycle 2 Execution. Reward allocation uses validated reputation alongside the ongoing online flow. Weight split: ~50% data-gen miners / ~50% dual-incentive (UID 14) / 0% burn (~5% KAV / ~45% UAV of total). |
+| Nov 19 – Dec 16, 2026 | Phase 5 Cycle 2 Sandbox. KAV only — no UAV rewards (calibration + stability testing). Normal KAV online flow unchanged. Weight split: ~50% data-gen miners / ~50% dual-incentive (UID 14) / 0% burn (~5% KAV / ~45% UAV of total). |
+| **Dec 16, 2026 – Jan 18, 2027** | **Phase 5 Cycle 2 Execution (current). Goal: break deepfake detection and passive liveness. Five voice variations, each with a random background-noise level. Reward allocation uses validated reputation alongside the ongoing online flow. Weight split: ~50% data-gen miners / ~50% dual-incentive (UID 14) / 0% burn (~5% KAV / ~45% UAV of total). See [scoring](scoring.md).** |
+| Jan 18 – Feb 1, 2027 | Phase 5 Cycle 3 Sandbox. Calibration + stability testing. Normal KAV online flow unchanged. Weight split: ~50% data-gen miners / ~50% dual-incentive (UID 14) / 0% burn (~5% KAV / ~45% UAV of total). |
 
 For the full roadmap and detailed architecture, see [Yanez Identity Generation Bittensor Subnet (PDF)](Yanez%20Identity%20Generation%20Bittensor%20Subnet.pdf).
 
@@ -374,7 +375,7 @@ Same round as images when the validator attaches a `voice_request`:
 1. Validator fetches a reference WAV and draws the challenge text (English or Spanish): **2 digit-words + 10 pool words = 12 base tokens**, then wraps the miner hotkey’s first/last 4 characters as individual tokens. Every clip speaks that same `target_text`.
 2. The request includes five `variation_requests`. The types are always `neutral`, `surprised`, `excited`, `angry`, and `whisper`. Each one has its own `noise` (`none`, `light`, or `high`), `description`, and `detail`. Follow `detail`: it is the style plus the noise level.
 3. `generate_voice_clone` is called once per variation. Upload each clip with `variation_type` set to that type (`neutral`, `surprised`, `excited`, `angry`, `whisper`).
-4. Sandbox stores the five clips and does not score them. When UAV is collected, the five scores are averaged into one delta. Voice is not part of live KAV.
+4. Execution collects the five clips for UAV. The five scores are averaged into one delta. Voice stays out of live KAV.
 
 **Face variation types and intensities.** The goal of these edits is to break **deepfake detection**. Face grade says whether Deepfake broke and what the grade is.
 
@@ -436,7 +437,7 @@ Each validation round:
 3. Submissions go through automated pre-checks, identity preservation checks, and manual validation
 4. Validators set weights based on image variation scores
 
-**Important:** Phase 5 Cycle 2 Sandbox is current (Nov 19 – Dec 3, 2026). Cycle 2 Execution follows from Dec 3, 2026 through Jan 3, 2027. The goal is to break deepfake detection and passive liveness. Face grade and Screen replay grade say whether an image broke and what the grade is. See [scoring](scoring.md).
+**Important:** Phase 5 Cycle 2 Execution is current (Dec 16, 2026 – Jan 18, 2027). The goal is to break deepfake detection and passive liveness. Face grade and Screen replay grade say whether an image broke and what the grade is. See [scoring](scoring.md).
 
 ### Face Variation Scoring
 

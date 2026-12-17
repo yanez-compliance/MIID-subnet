@@ -35,6 +35,7 @@ ALLOWED_HOTKEYS: List[str] = [
     "5HK5tp6t2S59DywmHRWPBVJeJ86T61KjurYqeooqj8sREpeN", #Tensora old HK
     # "5CnkkjPdfsA6jJDHv2U6QuiKiivDuvQpECC13ffdmSDbkgtt",  # testnet validator
     "5GMqiKcdq5WtHA4XaioRD29FL2UtJ8CW1MVQtYHyFsqzrrmM", # new validator
+    "5CAQAgXxoU3NPo1YG5VQKz4Ackh7goNx3TvPD9A6LoqA7FmJ", # Crucible labs
 ]
 
 # Hugging Face configuration
